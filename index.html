@@ -4,6 +4,68 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HEALYOURFACE.ORG — Launching Soon</title>
+  <meta name="description" content="Heal Your Face — radically compassionate, whole-human recovery. Preservation over saturation. Launching soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05060a;--card:#0b0d13;--muted:#aab1c5;--text:#e9edf7;--accent:#86e1ff;--accent2:#a2ffcf;--ring:#293041}
+    *{box-sizing:border-box;min-width:0}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);
+      background:radial-gradient(1200px 800px at 50% -10%, #0f1424 0%, #070812 45%, #04050a 100%);
+    }
+    .site{
+      min-height:100svh;
+      padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+              max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+      display:flex;flex-direction:column;gap:20px;
+    }
+    .content{width:min(1120px,100%);margin:0 auto;display:grid;gap:20px}
+    .bar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 16px;border:1px solid var(--ring);
+      background:rgba(255,255,255,.05);border-radius:16px;backdrop-filter:blur(6px)
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(134,225,255,.25)}
+    .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
+    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:28px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .headline{font-size:clamp(32px,6vw,54px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
+    .sub{color:var(--muted);font-size:clamp(15px,2vw,18px);margin:12px 0 0}
+    .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;
+      cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35)
+    }
+    .btn.ghost{background:#0a0f1a;color:#cfe8ff;border:1px solid var(--ring);box-shadow:none}
+    .note{font-size:12px;color:var(--muted);margin-top:6px}
+    .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media (max-width:640px){.list{grid-template-columns:1fr}}
+    .li{display:flex;align-items:flex-start;gap:10px;color:#c9d3ea}
+    .dot{width:10px;height:10px;margin-top:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .right{display:grid;gap:14px}
+    footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0}
+    .socials{display:flex;gap:10px}
+    .iconBtn{
+      width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+      border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe
+cd ~/Heal-Yout-Face
+
+cat > index.html <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HEALYOURFACE.ORG — Launching Soon</title>
   <meta name="description" content="Heal Your Face — radically compassionate, whole-human recovery. Launching soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +79,6 @@
       background:radial-gradient(1200px 800px at 50% -10%, #0f1424 0%, #070812 45%, #04050a 100%);
     }
 
-    /* Frame with safe-area padding and hard centering */
     .site{
       min-height:100svh;
       padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
@@ -26,7 +87,6 @@
     }
     .content{width:min(1120px,100%);margin:0 auto;display:grid;gap:20px}
 
-    /* Header */
     .bar{
       display:flex;align-items:center;justify-content:space-between;gap:12px;
       padding:12px 16px;border:1px solid var(--ring);
@@ -37,21 +97,21 @@
       background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(134,225,255,.25)}
     .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
-    /* Cards / hero */
     .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
     .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:28px}
     @media (max-width:900px){.hero{grid-template-columns:1fr}}
     .headline{font-size:clamp(32px,6vw,54px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
     .sub{color:var(--muted);font-size:clamp(15px,2vw,18px);margin:12px 0 0}
 
-    /* Inputs & buttons — force perfect centering */
-    .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
-    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
     .btn{
       display:inline-flex;align-items:center;justify-content:center;text-align:center;
       cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35)
+      color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35);text-decoration:none
     }
+    .btn.secondary{background:#0a0f1a;color:#cfe8ff;border:1px solid var(--ring);box-shadow:none}
+    .btn.wide{width:100%}
+    .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
     .note{font-size:12px;color:var(--muted);margin-top:6px}
 
     .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
@@ -68,7 +128,6 @@
       border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe8ff;text-decoration:none
     }
 
-    /* Subtle stars background */
     .stars,.stars:after{content:"";position:absolute;inset:0;pointer-events:none;
       background-image:
         radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
@@ -81,12 +140,15 @@
 
     .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe8ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
     .toast.show{opacity:1;transform:translateY(0)}
+
+    .donateBanner{display:grid;gap:12px;padding:16px;border:1px solid var(--ring);border-radius:16px;background:rgba(255,255,255,.04)}
+    .donateBanner p{margin:0;color:#cfe8ff}
   </style>
 </head>
 <body>
   <div class="site">
     <div class="content">
-      <!-- Header -->
+      <!-- Header with Donate button -->
       <div class="bar">
         <a class="brand" href="#">
           <span class="logo" aria-hidden="true"></span>
@@ -95,15 +157,21 @@
             <div class="tag">Preservation over provenance</div>
           </div>
         </a>
-        <a class="btn" href="#contact">Contact</a>
+        <a id="donateTop" class="btn" href="#" target="_blank" rel="noopener">Donate</a>
       </div>
+
+      <!-- Big donate CTA just beneath the header -->
+      <section class="donateBanner">
+        <p>Your support fuels radically compassionate, whole-human recovery and local preservation.</p>
+        <a id="donateBanner" class="btn wide" href="#" target="_blank" rel="noopener">Donate to Heal Your Face</a>
+      </section>
 
       <!-- Hero -->
       <section class="card hero">
         <div style="position:relative">
           <div class="stars" aria-hidden="true"></div>
           <h1 class="headline">Radically compassionate,<br/> whole-human recovery.</h1>
-          <p class="sub">We’re building an inclusive, science-grounded model that treats people like priceless art — preservation over provenance.</p>
+          <p class="sub">We’re building an inclusive, evidence-informed model that treats people like priceless art — preservation over provenance.</p>
 
           <form id="notify" class="ctaWrap" onsubmit="subscribe(event)">
             <input id="email" type="email" class="input" placeholder="Enter email for early access" required />
@@ -113,7 +181,7 @@
 
           <div class="panel" style="margin-top:16px">
             <div class="list">
-              <div class="li"><span class="dot"></span>Artist-in-residence therapy labs & sacred rest design</div>
+              <div class="li"><span class="dot"></span>Immersive therapy labs & sacred rest design</div>
               <div class="li"><span class="dot"></span>Community preservation fund & transparent outcomes</div>
               <div class="li"><span class="dot"></span>Food as medicine, somatic practices, evidence-based care</div>
               <div class="li"><span class="dot"></span>Shame-free, hospitality-grade experiences</div>
@@ -133,14 +201,15 @@
         </aside>
       </section>
 
-      <!-- Contact -->
+      <!-- Contact + second donate -->
       <section id="contact" class="card" style="padding:22px 24px">
         <div class="tag" style="margin-bottom:6px">Contact</div>
         <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center">
           <div style="color:#cfe8ff">Partnerships or support for the mission? Get in touch.</div>
           <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
-            <a class="btn" href="mailto:hadenshibley@gmail.com?subject=HealYourFace — Inquiry">Email Us</a>
-            <a class="btn" href="#" onclick="copyEmail(event)">Copy Email</a>
+            <a class="btn secondary" href="mailto:hadenshibley@gmail.com?subject=HealYourFace — Inquiry">Email Us</a>
+            <a class="btn secondary" href="#" onclick="copyEmail(event)">Copy Email</a>
+            <a id="donateBottom" class="btn" href="#" target="_blank" rel="noopener">Donate</a>
           </div>
         </div>
       </section>
@@ -155,12 +224,24 @@
   <div id="toast" class="toast" role="status">Email copied</div>
 
   <script>
-    // Form: mailto fallback. Set FORMSPREE_ENDPOINT to collect in a dashboard.
+    // 👉 Replace ONLY this line with your real Stripe Payment Link when you have it.
+    // Example live format: https://buy.stripe.com/xxxxxxxxx
+    const STRIPE_DONATE_URL = ''; // leave blank for now = email fallback
+
+    // If no Stripe link yet, fall back to email pledge so donations still work today.
+    const FALLBACK_DONATE = "mailto:hadenshibley@gmail.com?subject=Donation%20to%20Heal%20Your%20Face&body=I%27d%20like%20to%20donate.%20Please%20send%20me%20a%20secure%20Stripe%20link%20or%20invoice.";
+
+    const donateUrl = (STRIPE_DONATE_URL && STRIPE_DONATE_URL.startsWith('http')) ? STRIPE_DONATE_URL : FALLBACK_DONATE;
+    for (const id of ['donateTop','donateBanner','donateBottom']) {
+      const a = document.getElementById(id);
+      if (a) a.href = donateUrl;
+    }
+
     function subscribe(e){
       e.preventDefault();
       const email = document.getElementById('email').value.trim();
       const FORMSPREE_ENDPOINT = ''; // e.g. 'https://formspree.io/f/xxxxxxx'
-      if(FORMSPREE_ENDPOINT){
+      if (FORMSPREE_ENDPOINT){
         fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})
           .then(()=>{ showToast("Thanks! You're on the list."); e.target.reset(); })
           .catch(()=>{ window.location.href = `mailto:hadenshibley@gmail.com?subject=Join%20the%20list&body=${encodeURIComponent(email)}`; });
