@@ -9,125 +9,171 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#05060a;--card:#0b0d13;--muted:#aab1c5;--text:#e9edf7;--accent:#86e1ff;--accent2:#a2ffcf;--ring:#293041}
-    *{box-sizing:border-box} html,body{height:100%}
-    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);
+    :root{
+      --bg:#05060a; --card:#0b0d13; --muted:#aab1c5; --text:#e9edf7;
+      --accent:#86e1ff; --accent2:#a2ffcf; --ring:#293041;
+    }
+    /* Reset + mobile overflow guards */
+    *{box-sizing:border-box; min-width:0}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text);
       background:radial-gradient(1200px 800px at 50% -10%, #0f1424 0%, #070812 45%, #04050a 100%);
-      display:flex;align-items:center;justify-content:center}
-    .grid{display:grid;width:min(1000px,92vw);gap:24px;padding:28px}
-    header{display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-    .logo{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(134,225,255,.25)}
-    .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:28px} @media (max-width:900px){.hero{grid-template-columns:1fr}}
-    .headline{font-size:clamp(32px,6vw,54px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
-    .sub{color:var(--muted);font-size:clamp(15px,2vw,18px);margin:12px 0 0}
-    .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
-    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
-    .btn{cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35)}
-    .note{font-size:12px;color:var(--muted);margin-top:6px}
-    .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
-    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} @media (max-width:640px){.list{grid-template-columns:1fr}}
-    .li{display:flex;align-items:flex-start;gap:10px;color:#c9d3ea}
-    .dot{width:10px;height:10px;margin-top:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-    .right{display:grid;gap:14px}
-    .timer{display:flex;gap:10px}
-    .pill{background:#0b1320;border:1px solid var(--ring);border-radius:14px;padding:10px 12px;text-align:center;min-width:70px}
-    .pill b{font-size:20px} .pill span{display:block;font-size:11px;color:var(--muted)}
-    footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0}
-    .socials{display:flex;gap:10px}
-    .iconBtn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe8ff;text-decoration:none}
-    .stars,.stars:after{content:"";position:absolute;inset:0;background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,.75) 50%, transparent 51%);
-      opacity:.25;animation:drift 38s linear infinite}
-    .stars:after{animation-duration:62s;opacity:.18}
+    }
+
+    /* Site frame: safe spacing on all sides, always vertically centered */
+    .site{
+      min-height:100svh;                     /* respect mobile viewport */
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display:flex; flex-direction:column; gap:20px;
+    }
+    .content{
+      width:min(1120px,100%);                /* never wider than viewport */
+      margin: 0 auto;                         /* hard center horizontally */
+      display:grid; gap:20px;
+    }
+
+    /* Header bar */
+    .bar{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 16px; border:1px solid var(--ring);
+      background:rgba(255,255,255,.05); border-radius:16px; backdrop-filter: blur(6px);
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+          background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 10px 30px rgba(134,225,255,.25)}
+    .tag{color:var(--muted); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+
+    /* Card + hero */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+          border:1px solid var(--ring); border-radius:20px; overflow:hidden;}
+    .hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:28px; padding:28px}
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+    .headline{font-size:clamp(32px,6vw,54px); line-height:1.02; font-weight:800; letter-spacing:-.02em; margin:0}
+    .sub{color:var(--muted); font-size:clamp(15px,2vw,18px); margin:12px 0 0}
+    .ctaWrap{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+    .input{flex:1 1 260px; background:#0a0f1a; border:1px solid var(--ring); color:var(--text); padding:14px; border-radius:12px; outline:0}
+    .btn{cursor:pointer; appearance:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#03131a;
+         font-weight:800; border:0; padding:14px 18px; border-radius:12px; box-shadow:0 8px 26px rgba(134,225,255,.35)}
+    .note{font-size:12px; color:var(--muted); margin-top:6px}
+    .panel{background:linear-gradient(180deg,#0a0f1a,#060913); border:1px solid var(--ring); border-radius:16px; padding:18px}
+    .list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+    @media (max-width:640px){.list{grid-template-columns:1fr}}
+    .li{display:flex; align-items:flex-start; gap:10px; color:#c9d3ea}
+    .dot{width:10px; height:10px; margin-top:6px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .right{display:grid; gap:14px}
+    .timer{display:flex; gap:10px}
+    .pill{background:#0b1320; border:1px solid var(--ring); border-radius:14px; padding:10px 12px; text-align:center; min-width:70px}
+    .pill b{font-size:20px} .pill span{display:block; font-size:11px; color:var(--muted)}
+    footer{display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; padding:6px 0}
+    .socials{display:flex; gap:10px}
+    .iconBtn{width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:#0a0f1a; border:1px solid var(--ring); color:#cfe8ff; text-decoration:none}
+
+    /* subtle background stars that won't clip */
+    .stars,.stars:after{content:""; position:absolute; inset:0; pointer-events:none; 
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,.75) 50%, transparent 51%);
+      opacity:.25; animation:drift 38s linear infinite}
+    .stars:after{animation-duration:62s; opacity:.18}
     @keyframes drift{from{transform:translateY(0)} to{transform:translateY(-120px)}}
-    .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe8ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
-    .toast.show{opacity:1;transform:translateY(0)}
+
+    .toast{position:fixed; right:14px; bottom:14px; background:#0b1320; border:1px solid var(--ring);
+           color:#cfe8ff; padding:10px 14px; border-radius:12px; opacity:0; transform:translateY(6px); transition:.2s}
+    .toast.show{opacity:1; transform:translateY(0)}
   </style>
 </head>
 <body>
-  <div class="grid">
-    <header>
-      <a class="brand" href="#"><span class="logo" aria-hidden="true"></span>
-        <div><strong>HEALYOURFACE.ORG</strong><div class="tag">Launching Soon</div></div>
-      </a>
-    </header>
-
-    <section class="card hero">
-      <div style="position:relative">
-        <div class="stars" aria-hidden="true"></div>
-        <h1 class="headline">Radically compassionate,<br/> whole-human recovery.</h1>
-        <p class="sub">We’re building an inclusive, science-grounded model that treats people like priceless art—preservation over provenance.</p>
-
-        <form id="notify" class="ctaWrap" onsubmit="subscribe(event)">
-          <input id="email" type="email" class="input" placeholder="Enter email for early access" required />
-          <button class="btn" type="submit">Get Notified</button>
-          <div class="note">No spam. Unsubscribe anytime.</div>
-        </form>
-
-        <div class="panel" style="margin-top:16px">
-          <div class="list">
-            <div class="li"><span class="dot"></span>Artist-in-residence therapy labs & sacred rest design</div>
-            <div class="li"><span class="dot"></span>Community preservation fund & transparent outcomes</div>
-            <div class="li"><span class="dot"></span>Food as medicine, somatic practices, evidence-based care</div>
-            <div class="li"><span class="dot"></span>Shame-free, hospitality-grade experiences</div>
+  <div class="site">
+    <div class="content">
+      <!-- Header -->
+      <div class="bar">
+        <a class="brand" href="#">
+          <span class="logo"></span>
+          <div>
+            <strong>HEALYOURFACE.ORG</strong>
+            <div class="tag">Preservation over provenance</div>
           </div>
-        </div>
+        </a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
 
-      <aside class="right">
-        <div class="panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <div>
-              <div class="tag">Beta admissions open in</div>
-              <div class="timer" id="timer">
-                <div class="pill"><b id="d">00</b><span>Days</span></div>
-                <div class="pill"><b id="h">00</b><span>Hours</span></div>
-                <div class="pill"><b id="m">00</b><span>Minutes</span></div>
-                <div class="pill"><b id="s">00</b><span>Seconds</span></div>
+      <!-- Hero -->
+      <section class="card hero">
+        <div style="position:relative">
+          <div class="stars" aria-hidden="true"></div>
+          <h1 class="headline">Radically compassionate,<br/> whole-human recovery.</h1>
+          <p class="sub">We’re building an inclusive, science-grounded model that treats people like priceless art — preservation over provenance.</p>
+
+          <form id="notify" class="ctaWrap" onsubmit="subscribe(event)">
+            <input id="email" type="email" class="input" placeholder="Enter email for early access" required />
+            <button class="btn" type="submit">Get Notified</button>
+            <div class="note">No spam. Unsubscribe anytime.</div>
+          </form>
+
+          <div class="panel" style="margin-top:16px">
+            <div class="list">
+              <div class="li"><span class="dot"></span>Artist-in-residence therapy labs & sacred rest design</div>
+              <div class="li"><span class="dot"></span>Community preservation fund & transparent outcomes</div>
+              <div class="li"><span class="dot"></span>Food as medicine, somatic practices, evidence-based care</div>
+              <div class="li"><span class="dot"></span>Shame-free, hospitality-grade experiences</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div>
+                <div class="tag">Beta admissions open in</div>
+                <div class="timer" id="timer">
+                  <div class="pill"><b id="d">00</b><span>Days</span></div>
+                  <div class="pill"><b id="h">00</b><span>Hours</span></div>
+                  <div class="pill"><b id="m">00</b><span>Minutes</span></div>
+                  <div class="pill"><b id="s">00</b><span>Seconds</span></div>
+                </div>
               </div>
             </div>
-            <a class="btn" href="#contact">Contact</a>
+          </div>
+          <div class="panel">
+            <div class="tag" style="margin-bottom:8px">Follow updates</div>
+            <div class="socials">
+              <a class="iconBtn" aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
+              <a class="iconBtn" aria-label="X" href="https://x.com" target="_blank" rel="noopener">X</a>
+              <a class="iconBtn" aria-label="Email" href="mailto:hadenshibley@gmail.com">@</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card" style="padding:22px 24px">
+        <div class="tag" style="margin-bottom:6px">Contact</div>
+        <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center">
+          <div style="color:#cfe8ff">Partnerships or support for the mission? Get in touch.</div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+            <a class="btn" href="mailto:hadenshibley@gmail.com?subject=HealYourFace — Inquiry">Email Us</a>
+            <a class="btn" href="#" onclick="copyEmail(event)">Copy Email</a>
           </div>
         </div>
-        <div class="panel">
-          <div class="tag" style="margin-bottom:8px">Follow updates</div>
-          <div class="socials">
-            <a class="iconBtn" aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
-            <a class="iconBtn" aria-label="X" href="https://x.com" target="_blank" rel="noopener">X</a>
-            <a class="iconBtn" aria-label="Email" href="mailto:hadenshibley@gmail.com">@</a>
-          </div>
-        </div>
-      </aside>
-    </section>
+      </section>
 
-    <section id="contact" class="card" style="padding:22px 24px">
-      <div class="tag" style="margin-bottom:6px">Contact</div>
-      <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center">
-        <div style="color:#cfe8ff">Partnerships or support for the mission? Get in touch.</div>
-        <div style="display:flex;gap:10px;justify-content:flex-end">
-          <a class="btn" href="mailto:hadenshibley@gmail.com?subject=HealYourFace — Inquiry">Email Us</a>
-          <a class="btn" href="#" onclick="copyEmail(event)">Copy Email</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="tag">© <span id="year"></span> HEALYOURFACE.ORG</div>
-      <div class="tag">Built with care · Marathon, TX</div>
-    </footer>
+      <footer>
+        <div class="tag">© <span id="year"></span> HEALYOURFACE.ORG</div>
+        <div class="tag">Built with care · Marathon, TX</div>
+      </footer>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status">Email copied</div>
 
   <script>
-    // Countown target — set your real date/time if you want
-    const target = new Date(Date.now() + 1000*60*60*24*21); // 21 days from now
+    // Countdown — set a real date/time if you want
+    // Example: const target = new Date('2025-11-01T17:00:00-05:00');
+    const target = new Date(Date.now() + 1000*60*60*24*21);
     const $ = (id)=>document.getElementById(id);
     function tick(){
       const now = new Date(); let s = Math.max(0, Math.floor((target-now)/1000));
@@ -141,14 +187,15 @@
     }
     setInterval(tick,1000); tick();
 
-    // Email capture — replace FORMSPREE_ENDPOINT to submit without mailto
+    // Form: mailto fallback. To collect emails without opening mail,
+    // set FORMSPREE_ENDPOINT to your Formspree URL.
     function subscribe(e){
       e.preventDefault();
       const email = document.getElementById('email').value.trim();
       const FORMSPREE_ENDPOINT = ''; // e.g. 'https://formspree.io/f/xxxxxxx'
       if(FORMSPREE_ENDPOINT){
         fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})
-          .then(()=>{ showToast(\"Thanks! You're on the list.\"); e.target.reset(); })
+          .then(()=>{ showToast("Thanks! You're on the list."); e.target.reset(); })
           .catch(()=>{ window.location.href = `mailto:hadenshibley@gmail.com?subject=Join%20the%20list&body=${encodeURIComponent(email)}`; });
       } else {
         window.location.href = `mailto:hadenshibley@gmail.com?subject=Join%20the%20list&body=${encodeURIComponent(email)}`;
