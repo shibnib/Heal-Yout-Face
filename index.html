@@ -9,81 +9,78 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#05060a; --card:#0b0d13; --muted:#aab1c5; --text:#e9edf7;
-      --accent:#86e1ff; --accent2:#a2ffcf; --ring:#293041;
-    }
-    /* Reset + mobile overflow guards */
-    *{box-sizing:border-box; min-width:0}
+    :root{--bg:#05060a;--card:#0b0d13;--muted:#aab1c5;--text:#e9edf7;--accent:#86e1ff;--accent2:#a2ffcf;--ring:#293041}
+    *{box-sizing:border-box;min-width:0}
     html,body{height:100%}
     body{
-      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text);
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);
       background:radial-gradient(1200px 800px at 50% -10%, #0f1424 0%, #070812 45%, #04050a 100%);
     }
 
-    /* Site frame: safe spacing on all sides, always vertically centered */
+    /* Frame with safe-area padding and hard centering */
     .site{
-      min-height:100svh;                     /* respect mobile viewport */
-      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-               max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-      display:flex; flex-direction:column; gap:20px;
+      min-height:100svh;
+      padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+              max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+      display:flex;flex-direction:column;gap:20px;
     }
-    .content{
-      width:min(1120px,100%);                /* never wider than viewport */
-      margin: 0 auto;                         /* hard center horizontally */
-      display:grid; gap:20px;
-    }
+    .content{width:min(1120px,100%);margin:0 auto;display:grid;gap:20px}
 
-    /* Header bar */
+    /* Header */
     .bar{
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      padding:12px 16px; border:1px solid var(--ring);
-      background:rgba(255,255,255,.05); border-radius:16px; backdrop-filter: blur(6px);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 16px;border:1px solid var(--ring);
+      background:rgba(255,255,255,.05);border-radius:16px;backdrop-filter:blur(6px)
     }
-    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
     .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-          background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 10px 30px rgba(134,225,255,.25)}
-    .tag{color:var(--muted); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+      background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(134,225,255,.25)}
+    .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
-    /* Card + hero */
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-          border:1px solid var(--ring); border-radius:20px; overflow:hidden;}
-    .hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:28px; padding:28px}
-    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
-    .headline{font-size:clamp(32px,6vw,54px); line-height:1.02; font-weight:800; letter-spacing:-.02em; margin:0}
-    .sub{color:var(--muted); font-size:clamp(15px,2vw,18px); margin:12px 0 0}
-    .ctaWrap{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
-    .input{flex:1 1 260px; background:#0a0f1a; border:1px solid var(--ring); color:var(--text); padding:14px; border-radius:12px; outline:0}
-    .btn{cursor:pointer; appearance:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#03131a;
-         font-weight:800; border:0; padding:14px 18px; border-radius:12px; box-shadow:0 8px 26px rgba(134,225,255,.35)}
-    .note{font-size:12px; color:var(--muted); margin-top:6px}
-    .panel{background:linear-gradient(180deg,#0a0f1a,#060913); border:1px solid var(--ring); border-radius:16px; padding:18px}
-    .list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+    /* Cards / hero */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
+    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:28px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .headline{font-size:clamp(32px,6vw,54px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
+    .sub{color:var(--muted);font-size:clamp(15px,2vw,18px);margin:12px 0 0}
+
+    /* Inputs & buttons — force perfect centering */
+    .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;
+      cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35)
+    }
+    .note{font-size:12px;color:var(--muted);margin-top:6px}
+
+    .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     @media (max-width:640px){.list{grid-template-columns:1fr}}
-    .li{display:flex; align-items:flex-start; gap:10px; color:#c9d3ea}
-    .dot{width:10px; height:10px; margin-top:6px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2))}
-    .right{display:grid; gap:14px}
-    .timer{display:flex; gap:10px}
-    .pill{background:#0b1320; border:1px solid var(--ring); border-radius:14px; padding:10px 12px; text-align:center; min-width:70px}
-    .pill b{font-size:20px} .pill span{display:block; font-size:11px; color:var(--muted)}
-    footer{display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; padding:6px 0}
-    .socials{display:flex; gap:10px}
-    .iconBtn{width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:#0a0f1a; border:1px solid var(--ring); color:#cfe8ff; text-decoration:none}
+    .li{display:flex;align-items:flex-start;gap:10px;color:#c9d3ea}
+    .dot{width:10px;height:10px;margin-top:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .right{display:grid;gap:14px}
 
-    /* subtle background stars that won't clip */
-    .stars,.stars:after{content:""; position:absolute; inset:0; pointer-events:none; 
+    footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0}
+    .socials{display:flex;gap:10px}
+    .iconBtn{
+      width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+      border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe8ff;text-decoration:none
+    }
+
+    /* Subtle stars background */
+    .stars,.stars:after{content:"";position:absolute;inset:0;pointer-events:none;
       background-image:
         radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
         radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.8) 50%, transparent 51%),
         radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.8) 50%, transparent 51%),
         radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,.75) 50%, transparent 51%);
-      opacity:.25; animation:drift 38s linear infinite}
-    .stars:after{animation-duration:62s; opacity:.18}
+      opacity:.25;animation:drift 38s linear infinite}
+    .stars:after{animation-duration:62s;opacity:.18}
     @keyframes drift{from{transform:translateY(0)} to{transform:translateY(-120px)}}
 
-    .toast{position:fixed; right:14px; bottom:14px; background:#0b1320; border:1px solid var(--ring);
-           color:#cfe8ff; padding:10px 14px; border-radius:12px; opacity:0; transform:translateY(6px); transition:.2s}
-    .toast.show{opacity:1; transform:translateY(0)}
+    .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe8ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
   </style>
 </head>
 <body>
@@ -92,7 +89,7 @@
       <!-- Header -->
       <div class="bar">
         <a class="brand" href="#">
-          <span class="logo"></span>
+          <span class="logo" aria-hidden="true"></span>
           <div>
             <strong>HEALYOURFACE.ORG</strong>
             <div class="tag">Preservation over provenance</div>
@@ -126,19 +123,6 @@
 
         <aside class="right">
           <div class="panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <div>
-                <div class="tag">Beta admissions open in</div>
-                <div class="timer" id="timer">
-                  <div class="pill"><b id="d">00</b><span>Days</span></div>
-                  <div class="pill"><b id="h">00</b><span>Hours</span></div>
-                  <div class="pill"><b id="m">00</b><span>Minutes</span></div>
-                  <div class="pill"><b id="s">00</b><span>Seconds</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="panel">
             <div class="tag" style="margin-bottom:8px">Follow updates</div>
             <div class="socials">
               <a class="iconBtn" aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noopener">IG</a>
@@ -171,24 +155,7 @@
   <div id="toast" class="toast" role="status">Email copied</div>
 
   <script>
-    // Countdown — set a real date/time if you want
-    // Example: const target = new Date('2025-11-01T17:00:00-05:00');
-    const target = new Date(Date.now() + 1000*60*60*24*21);
-    const $ = (id)=>document.getElementById(id);
-    function tick(){
-      const now = new Date(); let s = Math.max(0, Math.floor((target-now)/1000));
-      const d = Math.floor(s/86400); s -= d*86400;
-      const h = Math.floor(s/3600);  s -= h*3600;
-      const m = Math.floor(s/60);    s -= m*60;
-      $('d').textContent=String(d).padStart(2,'0');
-      $('h').textContent=String(h).padStart(2,'0');
-      $('m').textContent=String(m).padStart(2,'0');
-      $('s').textContent=String(s).padStart(2,'0');
-    }
-    setInterval(tick,1000); tick();
-
-    // Form: mailto fallback. To collect emails without opening mail,
-    // set FORMSPREE_ENDPOINT to your Formspree URL.
+    // Form: mailto fallback. Set FORMSPREE_ENDPOINT to collect in a dashboard.
     function subscribe(e){
       e.preventDefault();
       const email = document.getElementById('email').value.trim();
