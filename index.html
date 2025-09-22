@@ -9,12 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#05060a;--card:#0b0d13;--muted:#aab1c5;--text:#e9edf7;--accent:#86e1ff;--accent2:#a2ffcf;--ring:#293041}
+    :root{
+      --bg:#070a12; --card:#0b0f17; --ring:#2a3041;
+      --text:#eef3fb; --muted:#aab2c5;
+      --accent:#7dd3fc; --accent2:#a7f3d0;
+      /* High-contrast Donate */
+      --donate:#ff4d6d; --donate-hover:#e63e5c;
+    }
     *{box-sizing:border-box;min-width:0}
     html,body{height:100%}
     body{
       margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);
-      background:radial-gradient(1200px 800px at 50% -10%, #0f1424 0%, #070812 45%, #04050a 100%);
+      background:radial-gradient(1200px 800px at 50% -10%, #0e1430 0%, #0a0f1f 45%, #070a12 100%);
     }
 
     .site{
@@ -23,7 +29,7 @@
               max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
       display:flex;flex-direction:column;gap:20px;
     }
-    .content{width:min(1120px,100%);margin:0 auto;display:grid;gap:20px}
+    .content{width:min(1180px,100%);margin:0 auto;display:grid;gap:20px}
 
     .bar{
       display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -32,55 +38,66 @@
     }
     .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
     .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(134,225,255,.25)}
+      background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(125,211,252,.25)}
     .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;
+      cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#06131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;
+      box-shadow:0 8px 26px rgba(125,211,252,.35);text-decoration:none
+    }
+    .btn.secondary{background:#0a0f1a;color:#cfe0ff;border:1px solid var(--ring);box-shadow:none}
+    .btn.wide{width:100%}
+    .btn.donate{background:var(--donate);color:white;box-shadow:0 10px 26px rgba(255,77,109,.35)}
+    .btn.donate:hover{background:var(--donate-hover)}
+
     .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
-    .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:28px}
+
+    .hero{
+      position:relative; display:grid; gap:28px; padding:28px;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    }
     @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .heroBg{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+    .heroBg img{width:100%; height:100%; object-fit:cover; filter:saturate(1.05) contrast(1.05) brightness(.85); transform:scale(1.02);}
+    .heroBg:after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,10,18,.65), rgba(7,10,18,.85));}
+    .hero > *{position:relative; z-index:1}
+
     .headline{font-size:clamp(32px,6vw,54px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
     .sub{color:var(--muted);font-size:clamp(15px,2vw,18px);margin:12px 0 0}
 
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;text-align:center;
-      cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:#03131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(134,225,255,.35);text-decoration:none
-    }
-    .btn.secondary{background:#0a0f1a;color:#cfe8ff;border:1px solid var(--ring);box-shadow:none}
-    .btn.wide{width:100%}
     .ctaWrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
     .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
     .note{font-size:12px;color:var(--muted);margin-top:6px}
-
     .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
     .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     @media (max-width:640px){.list{grid-template-columns:1fr}}
-    .li{display:flex;align-items:flex-start;gap:10px;color:#c9d3ea}
+    .li{display:flex;align-items:flex-start;gap:10px;color:#cfe0ff}
     .dot{width:10px;height:10px;margin-top:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
     .right{display:grid;gap:14px}
 
+    .donateBanner{display:grid;gap:12px;padding:16px;border:1px solid var(--ring);border-radius:16px;background:rgba(255,255,255,.04)}
+    .donateBanner p{margin:0;color:#cfe0ff}
+
+    .feature{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:18px; padding:18px;}
+    @media (max-width:900px){.feature{grid-template-columns:1fr}}
+    .feature .imgWrap{border-radius:16px; overflow:hidden; border:1px solid var(--ring)}
+    .feature img{width:100%; height:100%; object-fit:cover; display:block}
+
+    .gallery{display:grid; gap:14px; grid-template-columns:repeat(3, minmax(0,1fr)); padding:18px}
+    @media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){.gallery{grid-template-columns:1fr}}
+    .gallery figure{margin:0; border:1px solid var(--ring); border-radius:16px; overflow:hidden; background:#0a0f1a}
+    .gallery img{width:100%; height:260px; object-fit:cover; display:block}
+    .gallery figcaption{padding:10px 12px; color:#cfe0ff; font-size:13px}
+
     footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0}
     .socials{display:flex;gap:10px}
-    .iconBtn{
-      width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
-      border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe8ff;text-decoration:none
-    }
+    .iconBtn{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe0ff;text-decoration:none}
 
-    .stars,.stars:after{content:"";position:absolute;inset:0;pointer-events:none;
-      background-image:
-        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
-        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.8) 50%, transparent 51%),
-        radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.8) 50%, transparent 51%),
-        radial-gradient(1px 1px at 85% 25%, rgba(255,255,255,.75) 50%, transparent 51%);
-      opacity:.25;animation:drift 38s linear infinite}
-    .stars:after{animation-duration:62s;opacity:.18}
-    @keyframes drift{from{transform:translateY(0)} to{transform:translateY(-120px)}}
-
-    .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe8ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
+    .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe0ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
     .toast.show{opacity:1;transform:translateY(0)}
-
-    .donateBanner{display:grid;gap:12px;padding:16px;border:1px solid var(--ring);border-radius:16px;background:rgba(255,255,255,.04)}
-    .donateBanner p{margin:0;color:#cfe8ff}
   </style>
 </head>
 <body>
@@ -95,19 +112,22 @@
             <div class="tag">Preservation over provenance</div>
           </div>
         </a>
-        <a id="donateTop" class="btn" href="#" target="_blank" rel="noopener">Donate</a>
+        <a id="donateTop" class="btn donate" href="#" target="_blank" rel="noopener">Donate</a>
       </div>
 
       <!-- Big donate CTA just beneath the header -->
       <section class="donateBanner">
         <p>Your support fuels radically compassionate, whole-human recovery and local preservation.</p>
-        <a id="donateBanner" class="btn wide" href="#" target="_blank" rel="noopener">Donate to Heal Your Face</a>
+        <a id="donateBanner" class="btn donate wide" href="#" target="_blank" rel="noopener">Donate to Heal Your Face</a>
       </section>
 
-      <!-- Hero -->
+      <!-- HERO with image background -->
       <section class="card hero">
-        <div style="position:relative">
-          <div class="stars" aria-hidden="true"></div>
+        <div class="heroBg" aria-hidden="true">
+          <img id="heroImage" alt="">
+        </div>
+
+        <div>
           <h1 class="headline">Radically compassionate,<br/> whole-human recovery.</h1>
           <p class="sub">We’re building an inclusive, evidence-informed model that treats people like priceless art — preservation over provenance.</p>
 
@@ -139,15 +159,46 @@
         </aside>
       </section>
 
+      <!-- Feature split image block -->
+      <section class="card feature">
+        <div class="imgWrap"><img id="featureImage" alt="Campus and gardens"></div>
+        <div class="panel" style="display:grid;align-content:center;gap:12px">
+          <h3 style="margin:0">Nature-forward recovery</h3>
+          <p style="margin:0;color:#cfe0ff">Grounded in hospitality and science, our spaces invite rest, connection, movement, nourishment, and community stewardship.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <a id="donateFeature" class="btn donate" href="#" target="_blank" rel="noopener">Donate</a>
+            <a class="btn secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="card">
+        <div class="gallery">
+          <figure>
+            <img id="gallery1" alt="Healing landscape">
+            <figcaption>Grounds designed for reflection and gentle movement.</figcaption>
+          </figure>
+          <figure>
+            <img id="gallery2" alt="Community garden">
+            <figcaption>Community care and preservation fund initiatives.</figcaption>
+          </figure>
+          <figure>
+            <img id="gallery3" alt="Restful architecture">
+            <figcaption>Restful architecture integrated with the land.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <!-- Contact + second donate -->
       <section id="contact" class="card" style="padding:22px 24px">
         <div class="tag" style="margin-bottom:6px">Contact</div>
         <div style="display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:center">
-          <div style="color:#cfe8ff">Partnerships or support for the mission? Get in touch.</div>
+          <div style="color:#cfe0ff">Partnerships or support for the mission? Get in touch.</div>
           <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
             <a class="btn secondary" href="mailto:hadenshibley@gmail.com?subject=HealYourFace — Inquiry">Email Us</a>
             <a class="btn secondary" href="#" onclick="copyEmail(event)">Copy Email</a>
-            <a id="donateBottom" class="btn" href="#" target="_blank" rel="noopener">Donate</a>
+            <a id="donateBottom" class="btn donate" href="#" target="_blank" rel="noopener">Donate</a>
           </div>
         </div>
       </section>
@@ -162,19 +213,33 @@
   <div id="toast" class="toast" role="status">Email copied</div>
 
   <script>
-    // 👉 Replace ONLY this line with your real Stripe Payment Link when you have it.
-    // Example live format: https://buy.stripe.com/xxxxxxxxx
-    const STRIPE_DONATE_URL = ''; // leave blank for now = email fallback
+    /* =============================
+       CONFIG: Stripe + Images
+       ============================= */
+    // ✅ Your live Stripe Payment Link (wired to all Donate buttons)
+    const STRIPE_DONATE_URL = 'https://buy.stripe.com/8x28wP3Fs1JL4KT4SM0kE00';
 
-    // If no Stripe link yet, fall back to email pledge so donations still work today.
-    const FALLBACK_DONATE = "mailto:hadenshibley@gmail.com?subject=Donation%20to%20Heal%20Your%20Face&body=I%27d%20like%20to%20donate.%20Please%20send%20me%20a%20secure%20Stripe%20link%20or%20invoice.";
-
-    const donateUrl = (STRIPE_DONATE_URL && STRIPE_DONATE_URL.startsWith('http')) ? STRIPE_DONATE_URL : FALLBACK_DONATE;
-    for (const id of ['donateTop','donateBanner','donateBottom']) {
-      const a = document.getElementById(id);
-      if (a) a.href = donateUrl;
+    const donateUrl = STRIPE_DONATE_URL;
+    for (const id of ['donateTop','donateBanner','donateFeature','donateBottom']) {
+      const a = document.getElementById(id); if (a) a.href = donateUrl;
     }
 
+    // Replace these with your 3 real image URLs when ready:
+    const IMAGE_URL_HERO    = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop';
+    const IMAGE_URL_FEATURE = 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1600&auto=format&fit=crop';
+    const IMAGE_URL_G1      = 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop';
+    const IMAGE_URL_G2      = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop';
+    const IMAGE_URL_G3      = 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1200&auto=format&fit=crop';
+
+    // Inject images
+    const setSrc = (id, url) => { const el = document.getElementById(id); if (el && url) el.src = url; };
+    setSrc('heroImage',    IMAGE_URL_HERO);
+    setSrc('featureImage', IMAGE_URL_FEATURE);
+    setSrc('gallery1',     IMAGE_URL_G1);
+    setSrc('gallery2',     IMAGE_URL_G2);
+    setSrc('gallery3',     IMAGE_URL_G3);
+
+    // Email capture (mailto fallback; plug Formspree to collect silently)
     function subscribe(e){
       e.preventDefault();
       const email = document.getElementById('email').value.trim();
