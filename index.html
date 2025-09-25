@@ -13,8 +13,7 @@
       --bg:#070a12; --card:#0b0f17; --ring:#2a3041;
       --text:#eef3fb; --muted:#aab2c5;
       --accent:#7dd3fc; --accent2:#a7f3d0;
-      /* High-contrast Donate */
-      --donate:#ff4d6d; --donate-hover:#e63e5c;
+      --donate:#ff4d6d; --donate-hover:#e63e5c; /* high-contrast donate */
     }
     *{box-sizing:border-box;min-width:0}
     html,body{height:100%}
@@ -22,36 +21,20 @@
       margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);
       background:radial-gradient(1200px 800px at 50% -10%, #0e1430 0%, #0a0f1f 45%, #070a12 100%);
     }
-
-    .site{
-      min-height:100svh;
-      padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
-              max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-      display:flex;flex-direction:column;gap:20px;
-    }
+    .site{min-height:100svh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:20px}
     .content{width:min(1180px,100%);margin:0 auto;display:grid;gap:20px}
 
     /* Header */
-    .bar{
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      padding:12px 16px;border:1px solid var(--ring);
-      background:rgba(255,255,255,.05);border-radius:16px;backdrop-filter:blur(6px)
-    }
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--ring);background:rgba(255,255,255,.05);border-radius:16px;backdrop-filter:blur(6px)}
     .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(125,211,252,.25)}
+    .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 30px rgba(125,211,252,.25)}
     .tag{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
     /* Buttons */
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;
-      cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:#06131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;
-      box-shadow:0 8px 26px rgba(125,211,252,.35);text-decoration:none
-    }
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer;appearance:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06131a;font-weight:800;border:0;padding:14px 18px;border-radius:12px;box-shadow:0 8px 26px rgba(125,211,252,.35);text-decoration:none}
     .btn.secondary{background:#0a0f1a;color:#cfe0ff;border:1px solid var(--ring);box-shadow:none}
     .btn.wide{width:100%}
-    .btn.donate{background:var(--donate);color:white;box-shadow:0 10px 26px rgba(255,77,109,.35)}
+    .btn.donate{background:var(--donate);color:#fff;box-shadow:0 10px 26px rgba(255,77,109,.35)}
     .btn.donate:hover{background:var(--donate-hover)}
 
     .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--ring);border-radius:20px;overflow:hidden}
@@ -61,44 +44,27 @@
     .donateBanner p{margin:0;color:#cfe0ff}
 
     /* Carousel */
-    .carousel.card{padding:0; position:relative}
-    .viewport{
-      position:relative; width:100%; aspect-ratio: 21/9; /* cinematic frame */
-      overflow:hidden; background:#0a0f1a;
-    }
-    .slides{display:flex; height:100%; transition:transform .6s ease;}
-    .slide{min-width:100%; height:100%; position:relative}
-    .slide img{width:100%; height:100%; object-fit:cover; display:block;
-      filter:saturate(1.05) contrast(1.05) brightness(.95)}
-    .grad{position:absolute; inset:0; pointer-events:none;
-      background:linear-gradient(180deg, rgba(7,10,18,.2), rgba(7,10,18,.5))}
-    .cap{
-      position:absolute; left:20px; bottom:18px; right:20px;
-      color:#eaf2ff; text-shadow:0 2px 10px rgba(0,0,0,.5); font-weight:600;
-    }
-
-    .navBtn{
-      position:absolute; top:50%; transform:translateY(-50%);
-      width:44px; height:44px; border-radius:12px; border:1px solid var(--ring);
-      background:rgba(10,15,26,.6); color:#eaf2ff; display:grid; place-items:center;
-      cursor:pointer; user-select:none;
-    }
+    .carousel.card{padding:0;position:relative}
+    .viewport{position:relative;width:100%;aspect-ratio:21/9;overflow:hidden;background:#0a0f1a}
+    .slides{display:flex;height:100%;transition:transform .6s ease}
+    .slide{min-width:100%;height:100%;position:relative}
+    .slide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05) brightness(.95)}
+    .grad{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,18,.2),rgba(7,10,18,.5))}
+    .cap{position:absolute;left:20px;bottom:18px;right:20px;color:#eaf2ff;text-shadow:0 2px 10px rgba(0,0,0,.5);font-weight:600}
+    .navBtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;border:1px solid var(--ring);background:rgba(10,15,26,.6);color:#eaf2ff;display:grid;place-items:center;cursor:pointer;user-select:none}
     .navBtn:hover{background:rgba(10,15,26,.8)}
-    .prev{left:14px} .next{right:14px}
+    .prev{left:14px}.next{right:14px}
+    .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center}
+    .dot{width:9px;height:9px;border-radius:50%;background:#5b6a8c;border:1px solid var(--ring);cursor:pointer}
+    .dot.active{background:#fff}
 
-    .dots{position:absolute; left:0; right:0; bottom:10px; display:flex; gap:8px; justify-content:center}
-    .dot{width:9px; height:9px; border-radius:50%; background:#5b6a8c; border:1px solid var(--ring); cursor:pointer}
-    .dot.active{background:white}
-
-    /* Sections */
+    /* Panels */
     .panel{background:linear-gradient(180deg,#0a0f1a,#060913);border:1px solid var(--ring);border-radius:16px;padding:18px}
     .ctaWrap{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
-    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:var(--text);padding:14px;border-radius:12px;outline:0}
+    .input{flex:1 1 260px;background:#0a0f1a;border:1px solid var(--ring);color:#eef3fb;padding:14px;border-radius:12px;outline:0}
     .note{font-size:12px;color:#aab2c5;margin-top:6px}
     footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:6px 0}
-    .socials{display:flex;gap:10px}
     .iconBtn{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#0a0f1a;border:1px solid var(--ring);color:#cfe0ff;text-decoration:none}
-
     .toast{position:fixed;right:14px;bottom:14px;background:#0b1320;border:1px solid var(--ring);color:#cfe0ff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(6px);transition:.2s}
     .toast.show{opacity:1;transform:translateY(0)}
   </style>
@@ -110,10 +76,7 @@
       <div class="bar">
         <a class="brand" href="#">
           <span class="logo" aria-hidden="true"></span>
-          <div>
-            <strong>HEALYOURFACE.ORG</strong>
-            <div class="tag">Preservation over provenance</div>
-          </div>
+          <div><strong>HEALYOURFACE.ORG</strong><div class="tag">Preservation over provenance</div></div>
         </a>
         <a id="donateTop" class="btn donate" href="#" target="_blank" rel="noopener">Donate</a>
       </div>
@@ -124,7 +87,7 @@
         <a id="donateBanner" class="btn donate wide" href="#" target="_blank" rel="noopener">Donate to Heal Your Face</a>
       </section>
 
-      <!-- Wide framed CAROUSEL -->
+      <!-- Carousel -->
       <section class="carousel card" aria-label="Featured images">
         <div class="viewport" id="viewport">
           <div class="slides" id="slides"></div>
@@ -168,19 +131,17 @@
   <div id="toast" class="toast" role="status">Email copied</div>
 
   <script>
-    /* =============================
-       CONFIG (Stripe + Images)
-       ============================= */
-
-    // ✅ Your live Stripe Payment Link (wired to all Donate buttons)
+    /* ===== CONFIG ===== */
     const STRIPE_DONATE_URL = 'https://buy.stripe.com/8x28wP3Fs1JL4KT4SM0kE00';
 
-    // Uses stable external images so nothing 404s if repo has no /images folder yet.
-    // Replace these URLs later with your Imgur links if you prefer.
+    // Your six Imgur images (direct links -> i.imgur.com/<id>.jpg)
     const IMAGES = [
-      {src:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1920&auto=format&fit=crop', alt:'Healing landscape at dusk'},
-      {src:'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1920&auto=format&fit=crop', alt:'Garden paths and reflection spaces'},
-      {src:'https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1920&auto=format&fit=crop', alt:'Restful architecture in nature'}
+      {src:'https://i.imgur.com/dHE4SWp.jpg', alt:'Campus – image 1'},
+      {src:'https://i.imgur.com/qQU1PW6.jpg', alt:'Campus – image 2'},
+      {src:'https://i.imgur.com/NZTcJrm.jpg', alt:'Campus – image 3'},
+      {src:'https://i.imgur.com/6UvWVjl.jpg', alt:'Campus – image 4'},
+      {src:'https://i.imgur.com/b9Hruop.jpg', alt:'Campus – image 5'},
+      {src:'https://i.imgur.com/5JNaXSg.jpg', alt:'Campus – image 6'}
     ];
 
     // Wire Donate buttons
@@ -205,38 +166,24 @@
       dotsEl.appendChild(d);
     });
 
-    let index = 0, timer;
-    const total = IMAGES.length;
-
-    function update(){
-      slidesEl.style.transform = `translateX(-${index*100}%)`;
-      [...dotsEl.children].forEach((dot,i)=>dot.classList.toggle('active', i===index));
-    }
+    let index = 0, timer; const total = IMAGES.length;
+    function update(){ slidesEl.style.transform = `translateX(-${index*100}%)`; [...dotsEl.children].forEach((dot,i)=>dot.classList.toggle('active', i===index)); }
     function next(){ index = (index+1)%total; update(); }
     function prev(){ index = (index-1+total)%total; update(); }
     function go(i){ index=i%total; update(); }
     function start(){ stop(); timer=setInterval(next, 6000); }
     function stop(){ if(timer) clearInterval(timer); }
-
     document.getElementById('next').onclick = ()=>{ next(); start(); };
     document.getElementById('prev').onclick = ()=>{ prev(); start(); };
-
-    // Pause on hover (desktop)
     const viewport = document.getElementById('viewport');
     viewport.addEventListener('mouseenter', stop);
     viewport.addEventListener('mouseleave', start);
-
-    // Swipe (mobile)
     let sx=0;
     viewport.addEventListener('touchstart', e=>sx=e.touches[0].clientX,{passive:true});
-    viewport.addEventListener('touchend', e=>{
-      const dx = e.changedTouches[0].clientX - sx;
-      if(Math.abs(dx)>40){ dx<0 ? next() : prev(); start(); }
-    });
-
+    viewport.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ dx<0?next():prev(); start(); }});
     update(); start();
 
-    // Email capture (mailto fallback; plug Formspree to collect silently)
+    // Email capture
     function subscribe(e){
       e.preventDefault();
       const email = document.getElementById('email').value.trim();
